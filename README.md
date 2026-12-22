@@ -6,7 +6,7 @@ This repository provides the core MATLAB shortest-path solvers used for **four-d
 
 Graph-based Dijkstra routing reconstructs the most probable advection pathways and minimal connecting (transit) times of buoyant river plumes from an estuary mouth to offshore ocean grid cells without relying on a full numerical ocean circulation model.
 
-Compared with the conventional **two-directional (orthogonal)** grid-stepping scheme—which restricts transitions to purely zonal ($u$) and meridional ($v$) neighbors and can introduce geometric path elongation—the **four-directional (4D / four-way)** formulation projects surface velocity vectors onto both orthogonal ($u, v$) and $45^\circ$-rotated diagonal ($u', v'$) axes. Combined with iterative time-window updating of the background velocity field, this framework captures oblique boundary currents, mesoscale recirculation, and seasonal circulation reversals.
+Compared with the conventional **two-directional (orthogonal)** grid-stepping scheme—which restricts transitions to purely zonal ($u$) and meridional ($v$) neighbors and can introduce geometric path elongation—the **four-directional (4D / four-way)** formulation projects surface velocity vectors onto both orthogonal ($u, v$) and 45°-rotated diagonal ($u', v'$) axes. Combined with iterative time-window updating of the background velocity field, this framework captures oblique boundary currents, mesoscale recirculation, and seasonal circulation reversals.
 
 ## Repository Contents
 
@@ -26,7 +26,7 @@ Both core solvers (`Dijk_m.m` and `Dijk_m_heap.m`) share an identical input/outp
 
 The marine domain is discretized into a regular longitude–latitude grid (e.g., $0.25^\circ \times 0.25^\circ$ or $0.5^\circ \times 0.5^\circ$) consistent with satellite altimetry (geostrophic) and wind-derived (Ekman) surface current products. Each ocean grid cell is treated as a graph node $i \in \{1, \dots, N\}$, and land cells are masked out.
 
-Given the zonal ($u$) and meridional ($v$) velocity components (in $\text{m}\,\text{s}^{-1}$) at each node, the **four-directional** scheme adds two $45^\circ$-rotated diagonal components:
+Given the zonal ($u$) and meridional ($v$) velocity components (in $\text{m}\,\text{s}^{-1}$) at each node, the **four-directional** scheme adds two 45°-rotated diagonal components:
 
 $$
 u' = \frac{\sqrt{2}}{2}(u - v), \qquad v' = \frac{\sqrt{2}}{2}(u + v)
@@ -197,7 +197,7 @@ transit_days(orig) = 0;
 ## Implementation Notes
 
 - **Reproducibility:** Both `Dijk_m.m` and `Dijk_m_heap.m` preserve the exact core algorithmic logic used in the published and submitted river plume studies listed below.
-- **Computational Scaling:** `Dijk_m.m` is simple and self-contained for small test grids, whereas `Dijk_m_heap.m` substantially accelerates computation on regional ocean domains (e.g., $0.25^\circ$–$0.5^\circ$ grids with $10^3$–$10^4$ nodes).
+- **Computational Scaling:** `Dijk_m.m` is simple and self-contained for small test grids, whereas `Dijk_m_heap.m` substantially accelerates computation on regional ocean domains (e.g., 0.25°–0.5° grids with $10^3$ to $10^4$ nodes).
 - **Attribution:** The binary min-heap structure in `Dijk_m_heap.m` was adapted from a publicly shared MATLAB heap-Dijkstra template (`https://blog.csdn.net/shengsikandan/article/details/105460115`) and modified for single-source oceanographic routing and predecessor path reconstruction.
 
 ## Related Publications & Citation
@@ -206,31 +206,6 @@ If you use this code in your research, please cite the following related studies
 
 1. **Ma, Z., & Fok, H. S. (2023).** Gravimetry-based terrigenous freshwater extension in the southwestern South China Sea and its response to monsoon under ENSO. *Science of the Total Environment*, 857, 159583. https://doi.org/10.1016/j.scitotenv.2022.159583
 2. **Fok, H. S., & Ma, Z. (2026).** Satellite gravimetric determination of far-field Mekong River plume transit pattern modulated by ENSO. *Science China Earth Sciences*, 69(7), 2694–2706. https://doi.org/10.1007/s11430-025-1863-3
-
-### BibTeX
-
-```bibtex
-@article{Ma2023STOTEN,
-  author  = {Ma, Zhongtian and Fok, Hok Sum},
-  title   = {Gravimetry-based terrigenous freshwater extension in the southwestern South China Sea and its response to monsoon under ENSO},
-  journal = {Science of the Total Environment},
-  volume  = {857},
-  pages   = {159583},
-  year    = {2023},
-  doi     = {10.1016/j.scitotenv.2022.159583}
-}
-
-@article{Fok2026SCES,
-  author  = {Fok, Hok Sum and Ma, Zhongtian},
-  title   = {Satellite gravimetric determination of far-field Mekong River plume transit pattern modulated by ENSO},
-  journal = {Science China Earth Sciences},
-  volume  = {69},
-  number  = {7},
-  pages   = {2694--2706},
-  year    = {2026},
-  doi     = {10.1007/s11430-025-1863-3}
-}
-```
 
 ## License
 
